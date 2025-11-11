@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emprendimiento Tiquina - Trucha y Platos Típicos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+        }
+
+        /* Navegación */
+        .navbar {
+            background: linear-gradient(90deg, #5f27cd 0%, #341f97 100%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 15px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #feca57 !important;
+            transform: translateY(-2px);
+        }
+
+        /* Banner Hero */
+        .hero-section {
+            background: url('https://www.radioamerica.net/images/noticias/mundo/Truchas1.jpg') center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+        }
+
+        /* Contenedor principal */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Sección de categorías */
+        .category-section {
+            margin-bottom: 50px;
+        }
+
+        .category-title {
+            background: linear-gradient(90deg, #5f27cd 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 15px;
+            display: inline-block;
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        /* Tarjetas de productos */
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: all 0.4s ease;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(95, 39, 205, 0.3);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+        }
+
+        .product-body {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #341f97;
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #5f27cd;
+            margin-bottom: 15px;
+        }
+
+        .btn-add-cart {
+            background: linear-gradient(90deg, #feca57 0%, #ff9ff3 100%);
+            color: #341f97;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1rem;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(254, 202, 87, 0.4);
+        }
+
+        .btn-add-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(254, 202, 87, 0.6);
+        }
+
+        /* Carrito de compras */
+        .cart-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 50px 0;
+        }
+
+        .cart-header {
+            background: linear-gradient(90deg, #5f27cd 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .cart-header h2 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .customer-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .customer-form label {
+            font-weight: bold;
+            color: #341f97;
+            margin-bottom: 8px;
+        }
+
+        .customer-form input {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .customer-form input:focus {
+            border-color: #5f27cd;
+            box-shadow: 0 0 10px rgba(95, 39, 205, 0.2);
+            outline: none;
+        }
+
+        .cart-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .cart-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #341f97;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #5f27cd;
+            font-size: 1rem;
+        }
+
+        .cart-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-control {
+            background: linear-gradient(135deg, #5f27cd 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(95, 39, 205, 0.3);
+        }
+
+        .btn-control:hover {
+            transform: scale(1.15);
+            box-shadow: 0 5px 15px rgba(95, 39, 205, 0.5);
+        }
+
+        .quantity-display {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #341f97;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .total-section {
+            background: linear-gradient(135deg, #5f27cd 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .total-label {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .total-amount {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 25px auto 0;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(90deg, #341f97 0%, #5f27cd 100%);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 80px;
+        }
+
+        .footer-section {
+            margin-bottom: 30px;
+        }
+
+        .footer-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #feca57;
+        }
+
+        .footer-content {
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .footer-content p {
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            font-size: 2rem;
+        }
+
+        .social-links a {
+            color: white;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #feca57;
+            transform: scale(1.2);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .category-title {
+                font-size: 1.4rem;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .cart-controls {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-fish"></i> 
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#productos"><i class="fas fa-fish"></i> Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#carrito"><i class="fas fa-shopping-cart"></i> Carrito</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto"><i class="fas fa-phone"></i> Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Trucha Fresca del Estrecho de Tiquina</h1>
+            <p>La mejor trucha del Lago Titicaca y platos típicos tradicionales</p>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <div class="main-container">
+        <div id="productos">
+            <!-- Trucha Fresca -->
+            <div class="category-section">
+                <h2 class="category-title"><i class="fas fa-fish"></i> Trucha Fresca del Lago</h2>
+                <div class="row">
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="product-card">
+                            <img src="img1.jpg" class="product-img" alt="Trucha Entera">
+                            <div class="product-body">
+                                <div class="product-name">Trucha Entera (1kg)</div>
+                                <div class="product-description">Fresca del día, lista para cocinar</div>
+                                <div class="product-price">45 Bs</div>
+                                <button class="btn-add-cart" onclick="addToCart('Trucha Entera (1kg)', 45)">
+                                    <i class="fas fa-cart-plus"></i> Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="product-card">
+                            <img src="img2.jpg" class="product-img" alt="Filetes de Trucha">
+                            <div class="product-body">
+                                <div class="product-name">Filetes de Trucha (500g)</div>
+                                <div class="product-description">Sin espinas, listos para cocinar</div>
+                                <div class="product-price">30 Bs</div>
+                                <button class="btn-add-cart" onclick="addToCart('Filetes de Trucha (500g)', 30)">
+                                    <i class="fas fa-cart-plus"></i> Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="product-card">
+                            <img src="img3.jpg" class="product-img" alt="Trucha Ahumada">
+                            <div class="product-body">
+                                <div class="product-name">Trucha Enlatado (300g)</div>
+                                <div class="product-description">Enlatado artesanalmente</div>
+                                <div class="product-price">20 Bs</div>
+                                <button class="btn-add-cart" onclick="addToCart('Trucha Enlatado (300g)', 20)">
+                                    <i class="fas fa-cart-plus"></i> Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="product-card">
+                            <img src="img4.jpg" class="product-img" alt="Pack Familiar">
+                            <div class="product-body">
+                                <div class="product-name">Nuggets Trucha (50g)</div>
+                                <div class="product-description">3 truchas frescas grandes</div>
+                                <div class="product-price">35 Bs</div>
+                                <button class="btn-add-cart" onclick="addToCart('Pack Familiar (3kg)', 35)">
+                                    <i class="fas fa-cart-plus"></i> Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="product-card">
+                            <img src="img5.jpg" class="product-img" alt="Trucha Limpia">
+                            <div class="product-body">
+                                <div class="product-name">Trucha Limpia y Fileteada</div>
+                                <div class="product-description">Completamente lista para freír</div>
+                                <div class="product-price">50 Bs</div>
+                                <button class="btn-add-cart" onclick="addToCart('Trucha Limpia y Fileteada', 50)">
+                                    <i class="fas fa-cart-plus"></i> Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Platos Típicos -->
+            <div class="category-section">
+                <h2 class="category-title"><i class="fas fa-utensils"></i> Platos Típicos</h2>
+                <div class="row">
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="product-card">
+                            <img src="img6.jpg" class="product-img" alt="Trucha Frita">
+                            <div class="product-body">
+                                <div class="product-name">Trucha Frita Completa</div>
+                                <div class="product-description">Con papas ,chuño, aji, limon  y fideo</div>
+                                <div class="product-price">25 Bs</div>
+                                <button class="btn-add-cart" onclick="addToCart('Trucha Frita Completa', 25)">
+                                    <i class="fas fa-cart-plus"></i> Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="product-card">
+                            <img src="img7.jpg" class="product-img" alt="Caldo de Trucha">
+                            <div class="product-body">
+                                <div class="product-name">Wallake de Trucha</div>
+                                <div class="product-description">Tradicional</div>
+                                <div class="product-price">15 Bs</div>
+                                <button class="btn-add-cart" onclick="addToCart('Caldo de Trucha', 15)">
+                                    <i class="fas fa-cart-plus"></i> Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="product-card">
+                            <img src="img8.jpg" class="product-img" alt="Trucha a la Parrilla">
+                            <div class="product-body">
+                                <div class="product-name">Trucha a la Parrilla</div>
+                                <div class="product-description">Con limón y hierbas aromáticas</div>
+                                <div class="product-price">45 Bs</div>
+                                <button class="btn-add-cart" onclick="addToCart('Trucha a la Parrilla', 45)">
+                                    <i class="fas fa-cart-plus"></i> Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    
+                </div>
+            </div>
+        </div>
+
+        <!-- Carrito de Compras -->
+        <div id="carrito" class="cart-section">
+            <div class="cart-header">
+                <h2><i class="fas fa-shopping-cart"></i> Mi Carrito de Compras</h2>
+            </div>
+
+            <div class="customer-form">
+                <label for="customerName"><i class="fas fa-user"></i> Tu Nombre Completo:</label>
+                <input type="text" class="form-control" id="customerName" placeholder="Ejemplo: Juan Pérez">
+            </div>
+
+            <div id="cartItems"></div>
+
+            <button class="btn-whatsapp" onclick="sendToWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Enviar Pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let cart = {};
+
+        function addToCart(productName, price) {
+            if (cart[productName]) {
+                cart[productName].quantity++;
+            } else {
+                cart[productName] = {
+                    quantity: 1,
+                    price: price
+                };
+            }
+            updateCart();
+        }
+
+        function removeFromCart(productName) {
+            if (cart[productName].quantity > 1) {
+                cart[productName].quantity--;
+            } else {
+                delete cart[productName];
+            }
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            cartItems.innerHTML = '';
+            
+            if (Object.keys(cart).length === 0) {
+                cartItems.innerHTML = '<p class="text-center text-muted">El carrito está vacío</p>';
+                return;
+            }
+
+            let total = 0;
+
+            for (let product in cart) {
+                const item = cart[product];
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${product}</div>
+                        <div class="cart-item-price">${item.price} Bs c/u - Subtotal: ${subtotal} Bs</div>
+                    </div>
+                    <div class="cart-controls">
+                        <button class="btn-control" onclick="removeFromCart('${product}')">-</button>
+                        <span style="margin: 0 10px; font-weight: bold;">${item.quantity}</span>
+                        <button class="btn-control" onclick="addToCart('${product}', ${item.price})">+</button>
+                    </div>
+                `;
+                cartItems.appendChild(itemDiv);
+            }
+
+            const totalDiv = document.createElement('div');
+            totalDiv.className = 'total-section';
+            totalDiv.innerHTML = `
+                <div>Total a pagar:</div>
+                <div class="total-amount">${total} Bs</div>
+            `;
+            cartItems.appendChild(totalDiv);
+        }
+
+        function sendToWhatsApp() {
+            const name = document.getElementById('customerName').value.trim();
+            
+            if (!name) {
+                alert('Por favor ingresa tu nombre');
+                return;
+            }
+
+            if (Object.keys(cart).length === 0) {
+                alert('El carrito está vacío. Agrega productos primero.');
+                return;
+            }
+
+            let message = `*Hola! Soy ${name}*\n\nQuiero hacer el siguiente pedido:\n\n`;
+            let total = 0;
+            
+            for (let product in cart) {
+                const item = cart[product];
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                message += `• *${product}*\n  Cantidad: ${item.quantity}\n  Precio: ${item.price} Bs c/u\n  Subtotal: ${subtotal} Bs\n\n`;
+            }
+
+            message += `-------------------\n*TOTAL: ${total} Bs*`;
+
+            const whatsappNumber = '59173730763'; // numero
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+
+        updateCart();
+    </script>
+
+    <!-- Footer -->
+    <footer class="footer" id="contacto">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 footer-section">
+                    <h3 class="footer-title"><i class="fas fa-fish"></i> Desarollado por: </h3>
+                    <div class="footer-content">
+                        <p>Abraham, Cristofer, John Alan</p>
+                        
+                    </div>
+                </div>
+                <div class="col-md-4 footer-section">
+                    <h3 class="footer-title"><i class="fas fa-phone"></i> Contacto</h3>
+                    <div class="footer-content">
+                        <p><i class="fab fa-whatsapp"></i> WhatsApp: +591 73207987</p>
+
+    </body>
+</html>                    
